@@ -1,0 +1,14 @@
+{
+  "C_Cpp.intelliSenseEngine": "default",
+  "idf.espIdfPathWin": "d:\\esp_v5.4.2\\v5.4.2\\esp-idf",
+  "idf.toolsPathWin": "d:\\esp_v5.4.2\\Espressif",
+  "idf.pythonInstallPath": "d:\\esp_v5.4.2\\Espressif\\tools\\idf-python\\3.11.2\\python.exe",
+  "idf.openOcdConfigs": [
+    "board/esp32c3-builtin.cfg"
+  ],
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32c3"
+  },
+  "idf.portWin": "COM83",
+  "idf.flashType": "UART"
+}
