@@ -70,8 +70,8 @@ static const char* led_test_faild = "LED IS OFF";
 #define GPIO_OUTPUT_PIN_SEL  ((1ULL<<OUT1) |/*(1ULL<<OUT5)|*/ (1ULL<<OUT2)| (1ULL<<OUT3)|(1ULL<<OUT4) |(1ULL<<J1_CTRL)|(1ULL<<J2_CTRL)|(1ULL<<J3_CTRL)|(1ULL<<J4_CTRL)) 
 
 // Interrupt detcek
-#define GPIO_INPUT_PIN_SEL  (1ULL<<GPIO_NUM_9)
-#define INTRUPTPIN    GPIO_NUM_9
+#define GPIO_OUTPUT_PIN_9  (1ULL<<GPIO_NUM_9)
+#define GPIO_OUTPUT_IO_9    GPIO_NUM_9
 int io_level = 0;
 // #define ESP_INTR_FLAG_DEFAULT 0
 // static QueueHandle_t gpio_evt_queue = NULL;
@@ -288,6 +288,17 @@ void gpio_10_init(void)
     gpio_set_pull_mode(GPIO_INPUT_IO_10, GPIO_PULLUP_ONLY);
 }
 
+void gpio_9_init(void)
+{
+    gpio_config_t io_conf = {};
+    io_conf.intr_type = GPIO_INTR_DISABLE;
+    io_conf.mode = GPIO_MODE_OUTPUT;
+    io_conf.pin_bit_mask = GPIO_OUTPUT_PIN_9;
+    io_conf.pull_up_en = 0;
+    io_conf.pull_down_en = 0;
+    gpio_config(&io_conf);
+}
+
 // 将字符串转换为大写
 void to_upper(char *str) {
     while (*str) {
@@ -383,6 +394,12 @@ static void echo_task(void *arg)
                         {
                            uart_write_bytes(ECHO_UART_PORT_NUM, led_test_faild, strlen(led_test_faild));
                         }
+                    }else if(i == 10){
+                        ESP_LOGI(TAG,"gpio9 output 3.3V ");
+                        gpio_set_level(GPIO_OUTPUT_IO_9, 1);
+                    }else if(i == 11){
+                        ESP_LOGI(TAG,"gpio9 output 0V ");
+                        gpio_set_level(GPIO_OUTPUT_IO_9, 0);
                     }
                     else
                     { 
@@ -399,11 +416,12 @@ static void echo_task(void *arg)
 
 void app_main(void)
 {
-    ESP_LOGI(TAG,"app version: V1.0.2");
+    ESP_LOGI(TAG,"app version: V1.0.3");
 
     gpio_init();
 
     gpio_10_init();
+    gpio_9_init();
 
     //adc_init();
 
